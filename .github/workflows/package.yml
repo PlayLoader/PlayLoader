@@ -1,0 +1,33 @@
+name: Package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Package PlayLoader.swiftpm.zip
+        id: package
+        run: |
+          ZIP_PATH=$(python3 scripts/package_sources.py)
+          echo "zip_path=$ZIP_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlayLoader.swiftpm
+          path: ${{ steps.package.outputs.zip_path }}
+          if-no-files-found: error
