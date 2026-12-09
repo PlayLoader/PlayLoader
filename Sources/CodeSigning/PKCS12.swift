@@ -12,7 +12,7 @@ extension OSStatus {
 struct PKCS12 {
     private init() {}
     
-    func extractIdentity(fromP12Bytes p12Bytes: Data, password: String) throws -> SecIdentity {
+    static func extractIdentity(fromP12Bytes p12Bytes: Data, password: String) throws -> SecIdentity {
         let options = [
             kSecImportExportPassphrase as String: password
         ]
