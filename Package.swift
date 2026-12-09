@@ -6,7 +6,7 @@ import AppleProductTypes
 let package = Package(
     name: "PlayLoader",
     platforms: [
-        .iOS("26.0")
+        .iOS("18.0")
     ],
     products: [
         .iOSApplication(
