@@ -18,10 +18,11 @@ PlayLoader is a Swift Playgrounds app that lets you install [SideStore](https://
 ## How to use
 
 1. Download the swift package from [Releases](https://github.com/PlayLoader/PlayLoader/releases)
-2. [Download LocalDevVPN](https://apps.apple.com/us/app/localdevvpn/id6755608044) (required for sign in and SideStore installation)
-3. Open the app in Swift Playgrounds
-4. Run the app to install SideStore
-5. Follow the on-screen instructions
+2. [Download WireGuard](https://apps.apple.com/us/app/localdevvpn/id6755608044) and the [SideStore .conf file](https://apps.apple.com/us/app/wireguard/id1441195209) (required for sign in and SideStore installation)
+3. Import the .conf file into WireGuard and start the VPN
+4. Open the app in Swift Playgrounds
+5. Run the app to install SideStore
+6. Follow the on-screen instructions
 **Once installed, you will be able to install ANY app through the SideStore app whenever!**
 
 ## Credits
