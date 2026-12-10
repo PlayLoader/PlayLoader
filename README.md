@@ -23,7 +23,7 @@ PlayLoader is a Swift Playgrounds app that lets you install [SideStore](https://
 4. Open the app in Swift Playgrounds
 5. Run the app to install SideStore
 6. Follow the on-screen instructions
-**Once installed, you will be able to install ANY app through the SideStore app whenever!**
+7. **Once installed, you will be able to use full SideStore whenever!**
 
 ## Credits
 
