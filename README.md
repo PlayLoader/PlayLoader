@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PlaygroundLoader/assets/refs/heads/main/logo.svg" width="128" height="128" style="border-radius: 22%;" alt="pwnsh">
+  <img src="https://raw.githubusercontent.com/PlaygroundLoader/assets/refs/heads/main/logo.svg" width="128" height="128" style="border-radius: 22%;" alt="PlayLoader">
 </p>
 
 <h1 align="center">PlayLoader</h1>
