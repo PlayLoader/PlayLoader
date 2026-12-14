@@ -12,7 +12,7 @@ let package = Package(
         .iOSApplication(
             name: "PlayLoader",
             targets: ["PlayLoader"],
-            bundleIdentifier: "com.alolaxd.PlayLoader",
+            bundleIdentifier: "com.playloader.playloader",
             displayVersion: "1.0",
             bundleVersion: "1",
             appIcon: .asset("AppIcon"),

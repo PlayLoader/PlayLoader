@@ -3,7 +3,7 @@ import os
 import RSDCore
 import RSDServices
 
-let installLog = Logger(subsystem: "com.alolaxd.PlayLoader", category: "install")
+let installLog = Logger(subsystem: "com.playloader.playloader", category: "install")
 
 enum SideStorePairing {
     // SideStore migrates this legacy name on launch and switches itself to RPPairing.
