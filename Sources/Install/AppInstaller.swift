@@ -95,7 +95,23 @@ enum AppInstaller {
         try await installer.install(packagePath: stagingPath, options: ["PackageType": "Developer"]) { percent in
             await progress(InstallProgress(step: .install, fraction: Double(percent) / 100))
         }
+
+        if let folder = SideStorePairing.documentsFolder(for: app), let identifier = bundleIdentifier(of: app) {
+            do {
+                try await SideStorePairing.place(on: device, bundleIdentifier: identifier, folder: folder)
+            } catch {
+                installLog.error("pairing file not placed: \(error.localizedDescription, privacy: .public)")
+            }
+        }
         await progress(InstallProgress(step: .install, fraction: 1))
+    }
+
+    private static func bundleIdentifier(of app: URL) -> String? {
+        guard let data = try? Data(contentsOf: app.appendingPathComponent("Info.plist")),
+              let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] else {
+            return nil
+        }
+        return plist["CFBundleIdentifier"] as? String
     }
 
     /// True when the app already carries a signature and a profile that includes this device.
