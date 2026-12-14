@@ -1,5 +1,7 @@
 import Foundation
 import RSDCore
+import RSDServices
+import ZIPFoundation
 
 enum AppInstallerError: LocalizedError {
     case noApp
@@ -49,7 +51,7 @@ enum AppInstaller {
         defer { try? FileManager.default.removeItem(at: workspace) }
 
         await progress(InstallProgress(step: .unpack, fraction: 0))
-        try ZipArchive.extract(ipa, to: workspace)
+        try FileManager.default.unzipItem(at: ipa, to: workspace)
         let app = try findApp(in: workspace)
         if !isSigned(app, for: PairingStore.deviceInfo?.udid) {
             guard let provisioner else { throw AppInstallerError.notSigned }
@@ -66,31 +68,32 @@ enum AppInstaller {
         let total = max(1, files.reduce(0) { $0 + $1.size })
         let stagingPath = "PublicStaging/\(app.lastPathComponent)"
 
-        let afc = try await device.connect(to: AFCClient.self)
+        let afc = try await device.connect(to: AFCService.self)
         defer { afc.close() }
-        try? await afc.removeAll(stagingPath)
-        try? await afc.makeDirectory("PublicStaging")
-        try await afc.makeDirectory(stagingPath)
+        try? await afc.removeItem(at: stagingPath, recursively: true)
+        try? await afc.makeDirectory(at: "PublicStaging")
+        try await afc.makeDirectory(at: stagingPath)
 
         var uploaded = 0
         for file in files {
             let path = "\(stagingPath)/\(file.relativePath)"
             if file.isDirectory {
-                try await afc.makeDirectory(path)
+                try await afc.makeDirectory(at: path)
                 continue
             }
             let contents = try Data(contentsOf: file.url, options: .mappedIfSafe)
-            try await afc.writeFile(path, contents: contents) { sent in
-                uploaded += sent
-                let fraction = Double(uploaded) / Double(total)
-                Task { await progress(InstallProgress(step: .upload, fraction: fraction)) }
-            }
+            let handle = try await afc.openFile(at: path, mode: .writeOnly)
+            try await handle.write(contents)
+            try await handle.close()
+            uploaded += file.size
+            let fraction = Double(uploaded) / Double(total)
+            Task { await progress(InstallProgress(step: .upload, fraction: fraction)) }
         }
 
-        let installer = try await device.connect(to: InstallationProxyClient.self)
+        let installer = try await device.connect(to: InstallationProxyService.self)
         defer { installer.close() }
-        try await installer.install(packagePath: stagingPath) { percent in
-            Task { await progress(InstallProgress(step: .install, fraction: Double(percent) / 100)) }
+        try await installer.install(packagePath: stagingPath, options: ["PackageType": "Developer"]) { percent in
+            await progress(InstallProgress(step: .install, fraction: Double(percent) / 100))
         }
         await progress(InstallProgress(step: .install, fraction: 1))
     }
