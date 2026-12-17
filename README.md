@@ -15,11 +15,13 @@
   <a href="https://github.com/PlayLoader/PlayLoader/actions/workflows/build-and-package.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/PlayLoader/PlayLoader/build-and-package.yml?branch=main&style=for-the-badge&label=build"/>
   </a>
-  <a href="LICENSE">
+  <a href="https://github.com/PlayLoader/PlayLoader/blob/main/LICENSE">
     <img src="https://img.shields.io/github/license/PlayLoader/PlayLoader?style=for-the-badge"/>
   </a>
   <br>
-  <img src="https://img.shields.io/badge/iPadOS-27%2B-black?style=for-the-badge&logo=apple"/>
+  <a href="https://www.apple.com/ipados/">
+    <img src="https://img.shields.io/badge/iPadOS-27%2B-black?style=for-the-badge&logo=apple"/>
+  </a>
   <a href="https://github.com/PlayLoader/PlayLoader/stargazers">
     <img src="https://img.shields.io/github/stars/PlayLoader/PlayLoader?style=for-the-badge"/>
   </a>
