@@ -20,7 +20,6 @@
   </a>
   <br>
   <img src="https://img.shields.io/badge/iPadOS-27%2B-black?style=for-the-badge&logo=apple"/>
-  <img src="https://img.shields.io/badge/Swift%20Playgrounds-F05138?style=for-the-badge&logo=swift&logoColor=white"/>
   <a href="https://github.com/PlayLoader/PlayLoader/stargazers">
     <img src="https://img.shields.io/github/stars/PlayLoader/PlayLoader?style=for-the-badge"/>
   </a>
@@ -69,6 +68,24 @@ Swift Playgrounds can build and run real apps right on an iPad, but only from Sw
 
 - [SideStore](https://sidestore.io) the app store this project installs
 - [Swift Playgrounds](https://www.apple.com/swift/playgrounds/)  Apple's Swift compiler the app runs in
+
+## Stats
+
+<p align="center">
+  <img src="./.github/readme/repo.svg" alt="PlayLoader stats" height="120">
+</p>
+
+## Contributors
+
+<a href="https://github.com/PlayLoader/PlayLoader/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=PlayLoader/PlayLoader" alt="Contributors">
+</a>
+
+## Star History
+
+<a href="https://star-history.com/#PlayLoader/PlayLoader&Date">
+  <img src="https://api.star-history.com/svg?repos=PlayLoader/PlayLoader&type=Date" alt="Star history" width="600">
+</a>
 
 ## License
 
