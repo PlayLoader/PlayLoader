@@ -18,10 +18,7 @@ jobs:
         uses: maxim-lobanov/setup-xcode@v1
 
       - name: Build
-        run: xcodebuild build \
-             -scheme PlayLoader \
-             -destination 'generic/platform=iOS' \
-             CODE_SIGNING_ALLOWED=NO \
+        run: xcodebuild build -scheme PlayLoader -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO
 
   package:
     needs: build
