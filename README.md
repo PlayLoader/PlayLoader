@@ -75,12 +75,6 @@ Swift Playgrounds can build and run real apps right on an iPad, but only from Sw
 - [SideStore](https://sidestore.io) the app store this project installs
 - [Swift Playgrounds](https://www.apple.com/swift/playgrounds/)  Apple's Swift compiler the app runs in
 
-## Contributors
-
-<a href="https://github.com/PlayLoader/PlayLoader/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=PlayLoader/PlayLoader" alt="Contributors">
-</a>
-
 ## Star History
 
 <a href="https://star-history.com/#PlayLoader/PlayLoader&Date">
