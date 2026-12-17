@@ -6,6 +6,24 @@
 <p align="center">Install SideStore through a Swift Playgrounds app with NO computer!</p>
 
 <div align="center">
+  <a href="https://github.com/PlayLoader/PlayLoader/releases/latest">
+    <img src="https://img.shields.io/github/v/release/PlayLoader/PlayLoader?style=for-the-badge&label=release"/>
+  </a>
+  <a href="https://github.com/PlayLoader/PlayLoader/releases">
+    <img src="https://img.shields.io/github/downloads/PlayLoader/PlayLoader/total?style=for-the-badge"/>
+  </a>
+  <a href="https://github.com/PlayLoader/PlayLoader/actions/workflows/build-and-package.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/PlayLoader/PlayLoader/build-and-package.yml?branch=main&style=for-the-badge&label=build"/>
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/PlayLoader/PlayLoader?style=for-the-badge"/>
+  </a>
+  <br>
+  <img src="https://img.shields.io/badge/iPadOS-27%2B-black?style=for-the-badge&logo=apple"/>
+  <img src="https://img.shields.io/badge/Swift%20Playgrounds-F05138?style=for-the-badge&logo=swift&logoColor=white"/>
+  <a href="https://github.com/PlayLoader/PlayLoader/stargazers">
+    <img src="https://img.shields.io/github/stars/PlayLoader/PlayLoader?style=for-the-badge"/>
+  </a>
   <a href="https://discord.gg/aw22kGBmmC">
     <img src="https://img.shields.io/discord/1580066012450000948?style=for-the-badge&logo=discord&color=5865F2"/>
   </a>
