@@ -30,6 +30,10 @@
   </a>
 </div>
 
+<p align="center">
+  <img src="https://repobeats.axiom.co/api/embed/b13634a731d10589a6473b7ce35e0f8e0dfa91b5.svg" alt="Repobeats analytics">
+</p>
+
 
 
 
@@ -70,12 +74,6 @@ Swift Playgrounds can build and run real apps right on an iPad, but only from Sw
 
 - [SideStore](https://sidestore.io) the app store this project installs
 - [Swift Playgrounds](https://www.apple.com/swift/playgrounds/)  Apple's Swift compiler the app runs in
-
-## Stats
-
-<p align="center">
-  <img src="./.github/readme/repo.svg" alt="PlayLoader stats" height="120">
-</p>
 
 ## Contributors
 
