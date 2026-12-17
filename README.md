@@ -56,7 +56,7 @@ Swift Playgrounds can build and run real apps right on an iPad, but only from Sw
 | minimuxer / idevice (Rust), libimobiledevice (C) | Rust and C can't be built | [swift-rsd](https://github.com/IntelRyzenYT/swift-rsd): Apple's remote pairing, the encrypted device tunnel and a small TCP/IP stack, all in Swift |
 | AltSign (Objective-C/C++), Rust anisette clients | Not Swift, and need prebuilt libraries | [StosSign](https://github.com/stossy11/StosSign): Apple ID sign-in, anisette and Apple's developer services in Swift |
 | zsign / ldid (C++) | C++ can't be built | [StosSign](https://github.com/stossy11/StosSign)'s code signer, written in Swift |
-| ZIP and device-service libraries | Extra C or prebuilt dependencies | Our own Swift ZIP reader (using Apple's Compression) and Swift clients for the device's upload and install services |
+| ZIP and device-service libraries | Extra C or prebuilt dependencies | [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) for unzipping apps, and [swift-rsd](https://github.com/IntelRyzenYT/swift-rsd)'s Swift clients for the device's upload and install services |
 
 
 ## How to use
