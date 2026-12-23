@@ -79,7 +79,7 @@ private struct DestinationRow: View {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
                     .foregroundStyle(isSelected ? Theme.accent : .secondary.opacity(0.5))
-                    .contentTransition(.symbolEffect(.replace, options: .speed(3)))
+                    .contentTransition(.opacity)
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 14)

@@ -50,7 +50,7 @@ private struct LoginView: View {
             }
             .disabled(working)
             .reveal(1)
-            .onChange(of: focus) { _, field in
+            .onChange(of: focus) { field in
                 if let field { active = field }
             }
 
@@ -124,7 +124,7 @@ private struct CodeView: View {
                     .textContentType(.oneTimeCode)
                     .focused($focused)
                     .opacity(0.02)
-                    .onChange(of: code) { _, value in
+                    .onChange(of: code) { value in
                         let digits = String(value.filter(\.isNumber).prefix(6))
                         if digits != value { code = digits }
                         if digits.count == 6 { submit() }

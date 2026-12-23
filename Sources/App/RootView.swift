@@ -73,13 +73,13 @@ struct RootView: View {
             AdvancedView(updates: updates)
         }
         .task { await updates.check() }
-        .onChange(of: destination) { _, destination in
+        .onChange(of: destination) { destination in
             Log.add("destination \(destination)", .app)
             pairing.select(destination)
             if !installer.isRunning { installer.reset() }
         }
         .onAppear { Log.add("root view appeared", .app) }
-        .onChange(of: scenePhase) { _, phase in
+        .onChange(of: scenePhase) { phase in
             Log.add("scene phase \(String(describing: phase))", .app)
         }
     }

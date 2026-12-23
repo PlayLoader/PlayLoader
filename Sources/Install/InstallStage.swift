@@ -105,7 +105,7 @@ private struct InstallChooser: View {
                     .textContentType(.URL)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                    .onChange(of: link) { _, link in
+                    .onChange(of: link) { link in
                         if !link.isEmpty { file = nil }
                     }
                 if !link.isEmpty && file == nil && CustomIPA.url(from: link) == nil {
@@ -194,7 +194,7 @@ private struct OptionTile: View {
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
                     .foregroundStyle(selected ? Theme.accent : Color.secondary.opacity(0.5))
-                    .contentTransition(.symbolEffect(.replace))
+                    .contentTransition(.opacity)
             }
             .padding(16)
             .background(Theme.field, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
