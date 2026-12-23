@@ -69,7 +69,7 @@ Swift Playgrounds can build and run real apps right on an iPad, but only from Sw
 4. Open the app in Swift Playgrounds
 5. Run the app to install your app
 6. Follow the on-screen instructions
-
+7. haha u have been trolled
 ## Credits
 
 - [SideStore](https://sidestore.io) the app store this project installs
