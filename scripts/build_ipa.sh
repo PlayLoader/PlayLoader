@@ -1,5 +1,7 @@
 #!/bin/bash
-# yall i make some skibidi toilet
+# Build PlayLoader as an unsigned .ipa from the Swift Playgrounds package.
+# Run on macOS with Xcode installed. The .ipa must be re-signed by
+# SideStore, Sideloadly or Feather before it can be installed.
 set -euo pipefail
 
 SCHEME="${SCHEME:-PlayLoader}"
@@ -19,6 +21,10 @@ echo "== Schemes =="
 xcodebuild -list -json > "$BUILD_DIR/schemes.json" 2>/dev/null || true
 cat "$BUILD_DIR/schemes.json" 2>/dev/null || true
 
+# swift-rsd builds in Swift 6 language mode, where RSDCore hits a strict
+# concurrency error on Xcode 16.4 (LockdownClient.swift: "non-sendable result
+# type '[String : Any]' cannot be sent from nonisolated context"). Build the
+# whole graph in Swift 5 mode so that check is a warning, not an error.
 echo "== Building $SCHEME ($CONFIGURATION) =="
 rm -rf "$DERIVED"
 if ! xcodebuild \
@@ -29,6 +35,7 @@ if ! xcodebuild \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO \
   CODE_SIGN_IDENTITY="" \
+  SWIFT_VERSION=5.0 \
   build 2>&1 | tee "$LOG"; then
   echo "== Build failed, last 60 lines =="
   tail -n 60 "$LOG"
