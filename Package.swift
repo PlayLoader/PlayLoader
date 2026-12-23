@@ -39,7 +39,7 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/lekhanh9/swift-rsd", revision: "77db87f69f9c301f9c4f752aed4ff70e7ac3e761"),
+        .package(url: "https://github.com/lekhanh9/swift-rsd", revision: "3c2118adc3fe44ba5bfee8fd556275ee208ac4dc"),
         .package(url: "https://github.com/weichsel/ZIPFoundation", exact: "0.9.20"),
         .package(url: "https://github.com/PlayLoader/PlayProxy", revision: "d9ed1e40551d1aed6fcf96032707bd6e7b9735db"),
         .package(url: "https://github.com/stossy11/StosSign", exact: "0.0.7")
