@@ -13,7 +13,7 @@ let package = Package(
             name: "PlayLoader",
             targets: ["PlayLoader"],
             bundleIdentifier: "com.playloader.playloader",
-            displayVersion: "0.3.1",
+            displayVersion: "0.3.2",
             bundleVersion: "1",
             appIcon: .asset("AppIcon"),
             accentColor: .presetColor(.teal),
