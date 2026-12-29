@@ -8,6 +8,10 @@ struct PlayLoaderApp: App {
     init() {
         Log.add("PlayLoader \(UpdateChecker.version) (\(UpdateChecker.build)) starting", .app)
         Log.add("device \(Log.deviceModel), \(ProcessInfo.processInfo.operatingSystemVersionString)", .app)
+        if !UserDefaults.standard.bool(forKey: "adiPbCleared") {
+            AnisetteIdentityStore.clearAdiPb(keepHeaders: true)
+            UserDefaults.standard.set(true, forKey: "adiPbCleared")
+        }
     }
 
     var body: some Scene {

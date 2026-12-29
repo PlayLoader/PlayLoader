@@ -6,6 +6,7 @@ struct AdvancedView: View {
     @ObservedObject private var log = Log.shared
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @State private var clearingAdiPb = false
 
     var body: some View {
         NavigationStack {
@@ -32,6 +33,11 @@ struct AdvancedView: View {
                         Log.add("opening bug report", .app)
                         openURL(BugReport.url(logs: log.entries))
                     }
+                    Button("Clear adipb") { clearingAdiPb = true }
+                        .alert("Keep headers?", isPresented: $clearingAdiPb) {
+                            Button("Yes") { AnisetteIdentityStore.clearAdiPb(keepHeaders: true) }
+                            Button("No") { AnisetteIdentityStore.clearAdiPb(keepHeaders: false) }
+                        }
                 }
 
                 Section {
