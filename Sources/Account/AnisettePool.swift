@@ -43,6 +43,7 @@ actor AnisettePool {
     ]
     static let listURL = URL(string: "https://servers.sidestore.io/servers.json")!
     private static let selectedKey = "anisetteServerSelected"
+    private static let serialNumber = "C02000000000"
 
     private(set) var servers: [String]
     private(set) var selected: String?
@@ -121,7 +122,7 @@ actor AnisettePool {
     private func fetch(from server: String) async throws -> AnisetteData {
         guard let url = URL(string: server) else { throw AnisettePoolError.serverFailed(server) }
         let stored = AnisetteIdentityStore.load()
-        Log.add("anisette from \(url.host ?? server), identity \(stored == nil ? "new" : "stored")", .account)
+        Log.add("anisette from \(url.host ?? server), identity \(stored?.adiPb == nil ? "new" : "stored")", .account)
         let response: AnisetteResponse
         do {
             response = try await withTimeout(.seconds(timeout), orThrow: AnisettePoolError.timedOut) {
@@ -137,6 +138,7 @@ actor AnisettePool {
             Log.add("anisette identity saved", .account)
         }
         Log.add("anisette ok from \(url.host ?? server)", .account)
+        response.anisette.deviceSerialNumber = Self.serialNumber
         return response.anisette
     }
 
@@ -155,12 +157,12 @@ actor AnisettePool {
     }
 }
 
-private struct AnisetteIdentity: Codable {
+struct AnisetteIdentity: Codable {
     var identifier: String
-    var adiPb: String
+    var adiPb: String?
 }
 
-private enum AnisetteIdentityStore {
+enum AnisetteIdentityStore {
     private static let service = "com.playloader.playloader.anisette"
 
     static func load() -> AnisetteIdentity? {
@@ -170,5 +172,15 @@ private enum AnisetteIdentityStore {
     static func save(_ identity: AnisetteIdentity) {
         guard let data = try? JSONEncoder().encode(identity) else { return }
         Keychain.save(data, service, "identity")
+    }
+
+    static func clearAdiPb(keepHeaders: Bool) {
+        if keepHeaders, var identity = load() {
+            identity.adiPb = nil
+            save(identity)
+        } else {
+            Keychain.remove(service, "identity")
+        }
+        Log.add("adipb cleared, headers \(keepHeaders ? "kept" : "reset")", .account)
     }
 }
